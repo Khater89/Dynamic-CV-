@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Khater • CV Tabs</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    
+    <div>
+      <div class="title">Khater • CV Tabs</div>
+      <div class="subtitle">Canadian colors • Click a tab to generate a focused CV</div>
+    </div>
+  </div>
+  <div class="right">
+    <button id="btnPrint" class="primary">Issue PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="card">
+      <h2>Tabs</h2>
+      <div id="tabs"></div>
+    </section>
+
+    <section class="card" id="branchesCard" style="display:none">
+      <h2 id="branchTitle">Branches</h2>
+      <div id="branches"></div>
+    </section>
+
+    <section class="card">
+      <h2>Job Description Tailor</h2>
+      <textarea id="jd" placeholder="Paste Job Description here…"></textarea>
+      <div class="row">
+        <button id="btnTailor" class="primary">Tailor Now</button>
+        <button id="btnClear">Clear</button>
+      </div>
+      <div class="muted">Tailoring re-orders the CV content to match the JD (still tab-focused).</div>
+    </section>
+
+    <section class="card">
+      <h2>Search (inside this CV)</h2>
+      <input id="search" placeholder="Type keyword (IEC, Spark, NOC…)"/>
+      <div class="muted">Filters lists inside the current tab CV.</div>
+    </section>
+
+    <section class="card muted">
+      <details>
+        <summary>Advanced (document extraction status)</summary>
+        <div id="docStatus" class="muted" style="margin-top:8px"></div>
+      </details>
+    </section>
+  </aside>
+
+  <section class="content" id="cvRoot">
+    <div class="card hero">
+      <div>
+        <div id="name" class="name"></div>
+        <div id="tabSubtitle" class="muted"></div>
+        <div id="contact" class="muted"></div>
+      </div>
+      <div class="pill" id="pill"></div>
+    </div>
+
+    <section class="card">
+      <h2>Professional Summary</h2>
+      <p id="summary" class="para"></p>
+    </section>
+
+    <section class="card">
+      <h2>Key Highlights</h2>
+      <div id="highlights"></div>
+      <div class="muted small">Mixed from all your documents, but selected for the current tab (and JD if provided).</div>
+    </section>
+
+    <section class="card">
+      <h2>Relevant Experience</h2>
+      <div id="experience"></div>
+    </section>
+
+    <section class="card" id="projectsCard">
+      <h2>Projects</h2>
+      <div id="projects"></div>
+    </section>
+
+    <section class="card" id="linksCard">
+      <h2>Links</h2>
+      <div id="links"></div>
+    </section>
+
+
+    <section class="card">
+      <h2>Core Skills</h2>
+      <div id="skills" class="chips"></div>
+    </section>
+
+    <section class="card" id="certsCard">
+      <h2>Certifications & Training</h2>
+      <div id="certs"></div>
+    </section>
+
+    <section class="card" id="certGalleryCard">
+      <h2>Certificate Images</h2>
+      <div id="certGallery" class="gallery"></div>
+    </section>
+
+    <section class="card">
+      <h2>Education</h2>
+      <div id="education"></div>
+    </section>
+
+    <footer class="footer muted">Offline friendly • Print to PDF • Tab-focused CV output</footer>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
